@@ -36,3 +36,18 @@ class ServiceEmpleados:
         cursor.close()
         return emp
     
+    def getEmpleadosDepartamento(self, iddept):
+        sql = "select * from EMP where DEPT_NO=:iddept"
+        cursor = self.connection.cursor()
+        cursor.execute(sql, (iddept, ))
+        lista = []
+        for row in cursor:
+            emp = Empleado()
+            emp.idempleado = row[0]
+            emp.apellido = row[1]
+            emp.oficio = row[2]
+            emp.salario = row[5]
+            emp.departamento = row[7]
+            lista.append(emp)
+        cursor.close()
+        return lista
