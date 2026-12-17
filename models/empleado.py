@@ -5,3 +5,4 @@ class Empleado:
         self.oficio = ""
         self.salario = 0
         self.departamento = 0
+        self.fechaalta = ""

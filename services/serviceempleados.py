@@ -51,3 +51,28 @@ class ServiceEmpleados:
             lista.append(emp)
         cursor.close()
         return lista
+    
+    def incrementarSalarioOficios(self, incremento, oficio):
+        sql = "update EMP set SALARIO = SALARIO + :inc where upper(OFICIO)=upper(:ofi)"
+        cursor = self.connection.cursor()
+        cursor.execute(sql, (incremento, oficio, ))
+        registros = cursor.rowcount
+        self.connection.commit()
+        cursor.close()
+        return registros
+    
+    def getEmpleadosOficio(self, oficio):
+        sql = "select * from EMP where upper(OFICIO)=upper(:ofi)"
+        cursor = self.connection.cursor()
+        cursor.execute(sql, (oficio, ))
+        lista = []
+        for row in cursor:
+            emp = Empleado()
+            emp.idempleado = row[0]
+            emp.apellido = row[1]
+            emp.oficio = row[2]
+            emp.salario = row[5]
+            emp.departamento = row[7]
+            lista.append(emp)
+        cursor.close()
+        return lista
