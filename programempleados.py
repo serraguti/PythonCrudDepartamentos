@@ -1,4 +1,4 @@
-from services.serviceempleados import ServiceEmpleados
+from services.serviceempleadosmysql import ServiceEmpleados
 from utils.drawempleados import dibujarEmpleados
 print("Program empleados Oracle")
 service = ServiceEmpleados()
